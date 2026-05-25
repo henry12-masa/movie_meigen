@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>映画名言クイズ</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+ crossorigin="anonymous"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Hiragino Sans","Noto Sans JP",sans-serif;
+  background:linear-gradient(135deg,#111827,#312e81);
+  color:#111827;
+}
+header{
+  text-align:center;
+  padding:28px 16px;
+  background:linear-gradient(135deg,#020617,#7c2d12);
+  color:white;
+}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0;opacity:.9}
+.ad{
+  max-width:900px;
+  margin:18px auto;
+  padding:10px;
+  background:white;
+  border-radius:16px;
+}
+.container{
+  max-width:900px;
+  margin:20px auto;
+  padding:16px;
+}
+.card{
+  background:white;
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 14px 40px rgba(0,0,0,.25);
+}
+.scene{
+  min-height:210px;
+  border-radius:22px;
+  padding:24px;
+  margin-bottom:18px;
+  background:linear-gradient(135deg,#f97316,#7c3aed);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  line-height:1.7;
+  text-shadow:0 3px 12px rgba(0,0,0,.4);
+}
+.info{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+.question{
+  font-size:21px;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+.choices{
+  display:grid;
+  gap:12px;
+}
+button{
+  border:none;
+  border-radius:14px;
+  padding:14px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+.choice{
+  background:#f1f5f9;
+}
+.choice:hover{
+  background:#fde68a;
+  transform:translateY(-2px);
+}
+.correct{background:#22c55e!important;color:white}
+.wrong{background:#ef4444!important;color:white}
+.result{
+  margin-top:18px;
+  padding:16px;
+  background:#f8fafc;
+  border-radius:16px;
+  display:none;
+  line-height:1.7;
+}
+.next{
+  width:100%;
+  margin-top:18px;
+  background:#7c2d12;
+  color:white;
+}
+.restart{
+  width:100%;
+  margin-top:16px;
+  background:#2563eb;
+  color:white;
+}
+.scoreBox{
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  padding:18px;
+}
+small{
+  display:block;
+  color:#cbd5e1;
+  text-align:center;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>映画名言クイズ</h1>
+  <p>名言の内容や場面から、どの映画か当てよう！</p>
+</header>
+
+<div class="ad">
+  <!-- UIゲーム -->
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8398161859137802"
+       data-ad-slot="6325875393"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="info">
+      <div id="count">1 / 10</div>
+      <div id="score">正解 0</div>
+    </div>
+
+    <div id="scene" class="scene"></div>
+    <div id="question" class="question"></div>
+    <div id="choices" class="choices"></div>
+    <div id="result" class="result"></div>
+    <button id="nextBtn" class="next" style="display:none;">次の問題へ</button>
+  </div>
+
+  <small>※著作権に配慮し、映画の台詞をそのまま大量掲載せず、内容を要約したクイズです。</small>
+</div>
+
+<script>
+const questions = [
+  {
+    scene:"「家族を守る覚悟」と「裏社会のボスとしての冷静さ」がにじむ名場面。",
+    q:"この名言・雰囲気が印象的な映画は？",
+    choices:["ゴッドファーザー","タイタニック","ジョーカー","レオン"],
+    answer:"ゴッドファーザー",
+    exp:"家族、忠誠、マフィアの世界観が強く印象に残る名作です。",
+    color:"linear-gradient(135deg,#111827,#7f1d1d)"
+  },
+  {
+    scene:"沈みゆく船の上で、愛と別れを象徴する切ない言葉が語られる。",
+    q:"この名言が連想される映画は？",
+    choices:["タイタニック","ラ・ラ・ランド","ローマの休日","ノッティングヒルの恋人"],
+    answer:"タイタニック",
+    exp:"豪華客船、悲劇の恋、別れの場面が有名です。",
+    color:"linear-gradient(135deg,#0369a1,#0f172a)"
+  },
+  {
+    scene:"未来へ戻るため、科学者と少年が時空を超えて奮闘する。",
+    q:"この名言・場面が連想される映画は？",
+    choices:["バック・トゥ・ザ・フューチャー","E.T.","ジュラシック・パーク","マトリックス"],
+    answer:"バック・トゥ・ザ・フューチャー",
+    exp:"タイムマシンと未来・過去を行き来する展開が特徴です。",
+    color:"linear-gradient(135deg,#f97316,#2563eb)"
+  },
+  {
+    scene:"現実だと思っていた世界が、実は作られた世界かもしれないと気づく場面。",
+    q:"この名言が有名な映画は？",
+    choices:["マトリックス","インセプション","インターステラー","ブレードランナー"],
+    answer:"マトリックス",
+    exp:"仮想現実、選択、覚醒をテーマにしたSF映画です。",
+    color:"linear-gradient(135deg,#052e16,#16a34a)"
+  },
+  {
+    scene:"恐竜を現代によみがえらせたテーマパークで、人間の慢心が試される。",
+    q:"この名言・場面が連想される映画は？",
+    choices:["ジュラシック・パーク","ジョーズ","キング・コング","アバター"],
+    answer:"ジュラシック・パーク",
+    exp:"科学技術と自然の力をめぐる緊張感が魅力です。",
+    color:"linear-gradient(135deg,#14532d,#ca8a04)"
+  },
+  {
+    scene:"宇宙、時間、家族愛。遠く離れても思いが届くような感動の場面。",
+    q:"この名言が印象的な映画は？",
+    choices:["インターステラー","アルマゲドン","スター・ウォーズ","ゼロ・グラビティ"],
+    answer:"インターステラー",
+    exp:"宇宙探索と親子愛を結びつけた壮大な作品です。",
+    color:"linear-gradient(135deg,#020617,#4338ca)"
+  },
+  {
+    scene:"夢の中のさらに夢へ潜り、現実との境界があいまいになっていく。",
+    q:"この名言・設定が有名な映画は？",
+    choices:["インセプション","マトリックス","メメント","シャッター アイランド"],
+    answer:"インセプション",
+    exp:"夢の階層構造と現実判定が大きなテーマです。",
+    color:"linear-gradient(135deg,#334155,#0f172a)"
+  },
+  {
+    scene:"小さな宇宙人と少年の友情。別れの場面が多くの人の記憶に残る。",
+    q:"この名言が連想される映画は？",
+    choices:["E.T.","グーニーズ","ホーム・アローン","スタンド・バイ・ミー"],
+    answer:"E.T.",
+    exp:"少年と宇宙人の友情を描いた名作です。",
+    color:"linear-gradient(135deg,#1e3a8a,#facc15)"
+  },
+  {
+    scene:"ボクサーが諦めずに立ち上がり、自分自身の限界に挑む。",
+    q:"この名言・雰囲気が印象的な映画は？",
+    choices:["ロッキー","レイジング・ブル","ミリオンダラー・ベイビー","クリード"],
+    answer:"ロッキー",
+    exp:"努力、挑戦、立ち上がる姿が象徴的な作品です。",
+    color:"linear-gradient(135deg,#991b1b,#f59e0b)"
+  },
+  {
+    scene:"暗黒の力、親子の因縁、銀河を舞台にした壮大な戦い。",
+    q:"この名言が有名な映画シリーズは？",
+    choices:["スター・ウォーズ","スター・トレック","ガーディアンズ・オブ・ギャラクシー","DUNE"],
+    answer:"スター・ウォーズ",
+    exp:"フォース、ライトセーバー、親子の因縁が有名です。",
+    color:"linear-gradient(135deg,#000000,#7c3aed)"
+  },
+  {
+    scene:"ピエロのような男が社会への怒りと孤独を抱え、狂気へ向かっていく。",
+    q:"この名言・雰囲気が連想される映画は？",
+    choices:["ジョーカー","ダークナイト","ファイト・クラブ","タクシードライバー"],
+    answer:"ジョーカー",
+    exp:"孤独、社会不安、狂気が強く描かれた作品です。",
+    color:"linear-gradient(135deg,#581c87,#166534)"
+  },
+  {
+    scene:"殺し屋と少女の奇妙な絆。静かで切ない別れが心に残る。",
+    q:"この名言が印象的な映画は？",
+    choices:["レオン","ニキータ","ヒート","セブン"],
+    answer:"レオン",
+    exp:"孤独な殺し屋と少女の関係性が印象的です。",
+    color:"linear-gradient(135deg,#1f2937,#92400e)"
+  }
+];
+
+let quiz = [];
+let current = 0;
+let score = 0;
+const total = 10;
+
+const countEl = document.getElementById("count");
+const scoreEl = document.getElementById("score");
+const sceneEl = document.getElementById("scene");
+const questionEl = document.getElementById("question");
+const choicesEl = document.getElementById("choices");
+const resultEl = document.getElementById("result");
+const nextBtn = document.getElementById("nextBtn");
+
+function startGame(){
+  quiz = [...questions].sort(()=>Math.random()-0.5).slice(0,total);
+  current = 0;
+  score = 0;
+  showQuestion();
+}
+
+function showQuestion(){
+  const item = quiz[current];
+  countEl.textContent = `${current + 1} / ${total}`;
+  scoreEl.textContent = `正解 ${score}`;
+  sceneEl.textContent = item.scene;
+  sceneEl.style.background = item.color;
+  questionEl.textContent = item.q;
+  choicesEl.innerHTML = "";
+  resultEl.style.display = "none";
+  nextBtn.style.display = "none";
+
+  item.choices.forEach(choice=>{
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = choice;
+    btn.onclick = ()=>checkAnswer(btn, choice);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, choice){
+  const item = quiz[current];
+  const buttons = document.querySelectorAll(".choice");
+
+  buttons.forEach(b=>{
+    b.disabled = true;
+    if(b.textContent === item.answer){
+      b.classList.add("correct");
+    }
+  });
+
+  if(choice === item.answer){
+    score++;
+    btn.classList.add("correct");
+    resultEl.innerHTML = `正解！<br>${item.exp}`;
+  }else{
+    btn.classList.add("wrong");
+    resultEl.innerHTML = `不正解…<br>正解は「${item.answer}」です。<br>${item.exp}`;
+  }
+
+  scoreEl.textContent = `正解 ${score}`;
+  resultEl.style.display = "block";
+  nextBtn.style.display = "block";
+}
+
+nextBtn.onclick = ()=>{
+  current++;
+  if(current < total){
+    showQuestion();
+  }else{
+    showFinal();
+  }
+};
+
+function showFinal(){
+  sceneEl.style.background = "linear-gradient(135deg,#7c2d12,#1e1b4b)";
+  sceneEl.textContent = "クイズ終了！";
+  questionEl.textContent = "";
+  choicesEl.innerHTML = "";
+  resultEl.style.display = "block";
+
+  let rank = "";
+  if(score === total) rank = "映画名言マスター！";
+  else if(score >= 7) rank = "かなりの映画好き！";
+  else if(score >= 4) rank = "映画好きレベル！";
+  else rank = "まだまだ伸びしろあり！";
+
+  resultEl.innerHTML = `
+    <div class="scoreBox">
+      ${total}問中 ${score}問正解<br>
+      ${rank}
+    </div>
+    <button class="restart" onclick="startGame()">もう一度遊ぶ</button>
+  `;
+
+  countEl.textContent = "結果";
+  scoreEl.textContent = `正解 ${score}`;
+  nextBtn.style.display = "none";
+}
+
+startGame();
+</script>
+
+</body>
+</html>
